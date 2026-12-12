@@ -10,7 +10,9 @@
     "preview": "vite preview",
     "server": "node server/index.js",
     "gen:map": "node scripts/gen-world-dots.mjs",
-    "media": "node scripts/fetch-media.mjs"
+    "media": "node scripts/fetch-media.mjs",
+    "media:hq": "node scripts/fetch-media.mjs --force",
+    "build:pages": "VITE_ROUTER=hash vite build --base=./ --outDir dist-pages"
   },
   "dependencies": {
     "cors": "^2.8.6",
