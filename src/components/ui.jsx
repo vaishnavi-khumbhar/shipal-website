@@ -6,7 +6,8 @@ import {
   BadgeIndianRupee, TrendingUp, Gauge, Globe2, Leaf, Handshake, Mountain,
 } from 'lucide-react';
 import { images, videos } from '../data/media';
-import { company } from '../data/site';
+import { company, offices } from '../data/site';
+import worldDots from '../data/worldDots.json';
 
 export const icons = { Ship, Plane, Truck, FileCheck2, Warehouse, Snowflake, Award, Cpu, ShieldCheck, BadgeIndianRupee, TrendingUp, Gauge, Globe2, Leaf, Handshake, Mountain };
 export const Icon = ({ name, ...p }) => { const C = icons[name] || Ship; return <C {...p} />; };
@@ -154,24 +155,31 @@ function MediaFallback({ label }) {
 }
 
 /* ---------- Video: local MP4 → Pexels → poster image. Plays only while visible ---------- */
-export function Video({ k, className = '', videoClass = '' }) {
+export function Video({ k, className = '', videoClass = '', priority = false }) {
   const meta = videos[k];
   const ref = useRef(null);
   const lastSrc = useRef(null);
   const [failed, setFailed] = useState(false);
+  const [ready, setReady] = useState(false);
   const reduce = useReducedMotion();
   useEffect(() => {
     const v = ref.current; if (!v) return undefined;
     const s = lastSrc.current; const onErr = () => setFailed(true);
+    const onPlay = () => setReady(true);
     s?.addEventListener('error', onErr);
+    v.addEventListener('playing', onPlay);
+    if (priority && !reduce) v.play().catch(() => {});
     const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !reduce) v.play().catch(() => {}); else v.pause(); }, { threshold: 0.05 });
     io.observe(v);
-    return () => { io.disconnect(); s?.removeEventListener('error', onErr); };
-  }, [failed, reduce]);
-  if (!meta || failed) return <Img k={meta?.poster || 'hero'} className={className} imgClass={videoClass} />;
+    return () => { io.disconnect(); s?.removeEventListener('error', onErr); v.removeEventListener('playing', onPlay); };
+  }, [failed, reduce, priority]);
+  if (!meta || failed) return <Img k={meta?.poster || 'hero'} priority={priority} className={className} imgClass={videoClass} />;
   return (
     <div className={`relative overflow-hidden media-fallback ${className}`}>
-      <video ref={ref} muted loop playsInline preload="metadata" aria-label={meta.label} className={`absolute inset-0 h-full w-full object-cover ${videoClass}`}>
+      {/* poster photo shows instantly; the video fades in over it as soon as it starts playing */}
+      <Img k={meta.poster || 'hero'} priority={priority} className={`absolute inset-0 transition-opacity duration-700 ${ready ? 'opacity-0' : 'opacity-100'}`} imgClass={videoClass} />
+      <video ref={ref} muted loop playsInline autoPlay={priority} preload={priority ? 'auto' : 'metadata'} aria-label={meta.label}
+        className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${ready ? 'opacity-100' : 'opacity-0'} ${videoClass}`}>
         <source src={asset(`videos/${k}.mp4`)} type="video/mp4" />
         <source ref={lastSrc} src={meta.src} type="video/mp4" />
       </video>
@@ -277,6 +285,62 @@ export function ShipalMark({ className = '' }) {
   );
 }
 
+
+/* ---------- Animated regional network map for page heroes (Shipal's real offices only) ---------- */
+const HM = { lon0: 57, lon1: 113, lat0: 37, lat1: 0, W: 600, H: 396 };
+const hmProj = ([lon, lat]) => [((lon - HM.lon0) / (HM.lon1 - HM.lon0)) * HM.W, ((HM.lat0 - lat) / (HM.lat0 - HM.lat1)) * HM.H];
+const hmDots = worldDots.filter(([lon, lat]) => lon >= HM.lon0 && lon <= HM.lon1 && lat <= HM.lat0 && lat >= HM.lat1).map((d) => { const [x, y] = hmProj(d); return `M${x.toFixed(1)} ${y.toFixed(1)}h0`; }).join('');
+function hmArc(a, b) {
+  const [x1, y1] = hmProj(a), [x2, y2] = hmProj(b);
+  const d = Math.hypot(x2 - x1, y2 - y1);
+  return `M${x1.toFixed(1)} ${y1.toFixed(1)} Q${((x1 + x2) / 2).toFixed(1)} ${((y1 + y2) / 2 - d * 0.35).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+}
+export function HeroMap({ className = '' }) {
+  const reduce = useReducedMotion();
+  const hub = offices.find((o) => o.primary) || offices[0];
+  const others = offices.filter((o) => o !== hub);
+  return (
+    <div className={`relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#EEF6FD] via-white to-mist ring-1 ring-line ${className}`}>
+      <svg viewBox={`0 0 ${HM.W} ${HM.H}`} className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice" aria-label="Shipal offices: Mumbai, Delhi-NCR, Chennai and Bangkok">
+        <motion.path d={hmDots} stroke="#C9D7E6" strokeWidth="11" strokeLinecap="round" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.3 }} />
+        {others.map((o, i) => {
+          const d = hmArc(hub.coords, o.coords);
+          return (
+            <g key={o.id}>
+              <motion.path d={d} fill="none" stroke="url(#hmg)" strokeWidth="2.2" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.6, delay: 0.8 + i * 0.25, ease }} />
+              {!reduce && <circle r="4" fill="#02A1DC"><animateMotion dur={`${3 + i * 0.7}s`} begin={`${2 + i * 0.3}s`} repeatCount="indefinite" path={d} /></circle>}
+            </g>
+          );
+        })}
+        <defs><linearGradient id="hmg" x1="0" x2="1"><stop offset="0" stopColor="#3C4182" /><stop offset="1" stopColor="#02A1DC" /></linearGradient></defs>
+        {offices.map((o, i) => {
+          const [x, y] = hmProj(o.coords);
+          return (
+            <motion.g key={o.id} initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.6 + i * 0.15, duration: 0.6, ease }} style={{ transformOrigin: `${x}px ${y}px` }}>
+              <circle cx={x} cy={y} r="9" fill="none" stroke="#02A1DC" strokeWidth="2" className="pulse-ring" />
+              <circle cx={x} cy={y} r={o.primary ? 7 : 5.5} fill={o.primary ? '#3C4182' : '#02A1DC'} stroke="#fff" strokeWidth="2.5" />
+            </motion.g>
+          );
+        })}
+        {offices.map((o, i) => {
+          const [x, y] = hmProj(o.coords);
+          const name = o.city === 'Noida' ? 'Delhi-NCR' : o.city;
+          const w = name.length * 7.4 + 20;
+          const pos = { mumbai: 'left', delhi: 'right', chennai: 'right', thailand: 'top' }[o.id] || 'right';
+          const lx = pos === 'left' ? x - 14 - w : pos === 'top' ? x - w / 2 : x + 14;
+          const ly = pos === 'top' ? y - 38 : y - 12;
+          return (
+            <motion.g key={`l-${o.id}`} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2 + i * 0.15, duration: 0.5 }}>
+              <rect x={lx} y={ly} width={w} height="24" rx="12" fill="#fff" stroke="#E3EAF2" style={{ filter: 'drop-shadow(0 6px 10px rgb(60 65 130 / .12))' }} />
+              <text x={lx + w / 2} y={ly + 16} textAnchor="middle" fontSize="12.5" fontWeight="600" fill="#3C4182" fontFamily="Inter, system-ui, sans-serif">{name}</text>
+            </motion.g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}
+
 /* ---------- Service orbit: icons evenly placed on a slowly rotating ring ---------- */
 export function ServiceOrbit({ className = '', items = floatSet }) {
   const reduce = useReducedMotion();
@@ -361,7 +425,7 @@ export function Breadcrumbs({ items }) {
 }
 
 /* ---------- Inner page hero (white, editorial, with video window) ---------- */
-export function PageHero({ title, text, crumbs, video, aside, image = 'portAerial', children }) {
+export function PageHero({ title, text, crumbs, video, aside, children }) {
   return (
     <section data-no-reveal className="relative overflow-hidden pt-36 sm:pt-44">
       <div aria-hidden className="pointer-events-none absolute -left-40 top-10 size-[520px] rounded-full bg-sky/15 blur-[120px] animate-drift" />
@@ -369,7 +433,7 @@ export function PageHero({ title, text, crumbs, video, aside, image = 'portAeria
       <div className="wrap relative">
         {/* animated gradient border */}
         <motion.div initial={{ opacity: 0, y: 40, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1, ease }}
-          className="hero-card rounded-[39px] p-[3px] shadow-[0_40px_90px_-45px_rgb(60_65_130/.5)]">
+          className="hero-card-dark rounded-[39px] p-[3px] shadow-[0_40px_90px_-45px_rgb(60_65_130/.5)]">
           <div className="relative overflow-hidden rounded-[36px] bg-gradient-to-br from-white via-white to-mist">
             <div aria-hidden className="pointer-events-none absolute inset-0 dotgrid opacity-50 [mask-image:linear-gradient(to_right,black,transparent_60%)]" />
             <svg aria-hidden className="pointer-events-none absolute inset-0 h-full w-full" preserveAspectRatio="none" viewBox="0 0 1200 400">
@@ -386,15 +450,11 @@ export function PageHero({ title, text, crumbs, video, aside, image = 'portAeria
               </div>
               {/* image */}
               <div className="relative min-h-[240px] p-3 pt-0 sm:min-h-[320px] lg:p-3 lg:pl-0">
-                <motion.div initial={{ clipPath: 'inset(0 0 0 100% round 28px)' }} animate={{ clipPath: 'inset(0 0 0 0% round 28px)' }} transition={{ duration: 1.3, ease, delay: 0.35 }}
-                  className="absolute inset-3 top-0 overflow-hidden rounded-[28px] lg:inset-y-3 lg:left-0 lg:top-3">
-                  <motion.div className="h-full w-full" initial={{ scale: 1.25 }} animate={{ scale: 1 }} transition={{ duration: 2.2, ease }}>
-                    <Img k={image} priority className="h-full w-full" sizes="(min-width:1024px) 640px, 100vw" />
-                  </motion.div>
-                  <div aria-hidden className="absolute inset-0 bg-gradient-to-tr from-brand/35 via-transparent to-transparent" />
+                <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, ease, delay: 0.3 }} className="absolute inset-3 top-0 lg:inset-y-3 lg:left-0 lg:top-3">
+                  <HeroMap className="h-full w-full" />
                 </motion.div>
                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: [0, -8, 0] }} transition={{ opacity: { delay: 1.1, duration: 0.6 }, y: { delay: 1.1, duration: 5, repeat: Infinity, ease: 'easeInOut' } }}
-                  className="absolute bottom-7 left-7 flex items-center gap-3 rounded-2xl bg-white/95 py-2.5 pl-2.5 pr-4 shadow-lift backdrop-blur lg:bottom-9 lg:left-6">
+                  className="absolute bottom-7 left-7 hidden items-center gap-3 rounded-2xl bg-white/95 sm:flex py-2.5 pl-2.5 pr-4 shadow-lift backdrop-blur lg:bottom-9 lg:left-6">
                   <span className="grid size-10 place-items-center rounded-xl bg-mist"><ShipalMark className="w-6" /></span>
                   <span className="leading-tight"><span className="block text-[11px] font-semibold uppercase tracking-[.14em] text-muted">Shipal</span><span className="block font-display text-[17px] font-bold text-heading">Enabling Cargo Worldwide</span></span>
                 </motion.div>

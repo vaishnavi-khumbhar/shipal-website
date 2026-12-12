@@ -80,7 +80,7 @@ function Hero() {
             }}
             initial="enter" animate="center" exit="exit" transition={{ duration: 1.2, ease }}>
             <motion.div className="h-full w-full" initial={{ scale: 1.25 }} animate={{ scale: 1.02 }} transition={{ duration: DUR + 1.5, ease: 'linear' }}>
-              {s.type === 'video' ? <Video k={s.k} className="h-full w-full" /> : <Img k={s.k} priority className="h-full w-full" />}
+              {s.type === 'video' ? <Video k={s.k} priority className="h-full w-full" /> : <Img k={s.k} priority className="h-full w-full" />}
             </motion.div>
           </motion.div>
         </AnimatePresence>
