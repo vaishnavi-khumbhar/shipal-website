@@ -263,7 +263,7 @@ function FloatChip({ I, x, y, d, z, s, c, sx, sy }) {
     <motion.div style={{ left: x, top: y, x: tx, y: ty, rotateY: rot, transformPerspective: 600 }} className="absolute"
       initial={{ opacity: 0, scale: 0.4, rotate: -20 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ delay: 0.8 + d * 0.25, duration: 1, ease }}>
       <div className="animate-floaty" style={{ animationDelay: `${-d * 1.3}s`, animationDuration: `${5 + d}s` }}>
-        <div className={`grid ${s} place-items-center rounded-2xl border border-white bg-gradient-to-br from-white to-mist shadow-[0_18px_40px_-14px_rgb(2_161_220/.55),inset_0_-3px_0_rgb(2_161_220/.12)] backdrop-blur`}>
+        <div className={`grid ${s} place-items-center rounded-2xl border border-white bg-gradient-to-br from-white to-white shadow-[0_18px_40px_-14px_rgb(2_161_220/.55),inset_0_-3px_0_rgb(2_161_220/.12)] backdrop-blur`}>
           <I className={`size-1/2 ${c}`} strokeWidth={1.8} />
         </div>
       </div>
@@ -300,7 +300,7 @@ export function HeroMap({ className = '' }) {
   const hub = offices.find((o) => o.primary) || offices[0];
   const others = offices.filter((o) => o !== hub);
   return (
-    <div className={`relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#EEF6FD] via-white to-mist ring-1 ring-line ${className}`}>
+    <div className={`relative overflow-hidden rounded-[28px] bg-gradient-to-br from-white via-white to-white ring-1 ring-line ${className}`}>
       <svg viewBox={`0 0 ${HM.W} ${HM.H}`} className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice" aria-label="Shipal offices: Mumbai, Delhi-NCR, Chennai and Bangkok">
         <motion.path d={hmDots} stroke="#C9D7E6" strokeWidth="11" strokeLinecap="round" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.3 }} />
         {others.map((o, i) => {
@@ -348,7 +348,7 @@ export function ServiceOrbit({ className = '', items = floatSet }) {
   return (
     <div aria-hidden className={`relative aspect-square ${className}`}>
       <div className="absolute inset-[14%] rounded-full border border-dashed border-brand/25" />
-      <div className="absolute inset-[30%] rounded-full bg-gradient-to-br from-white to-mist shadow-[0_30px_60px_-25px_rgb(60_65_130/.45)] ring-1 ring-white" />
+      <div className="absolute inset-[30%] rounded-full bg-gradient-to-br from-white to-white shadow-[0_30px_60px_-25px_rgb(60_65_130/.45)] ring-1 ring-white" />
       <span className="absolute inset-[30%] rounded-full ring-2 ring-sky/30 [animation:pulse-ring_3s_ease-out_infinite]" />
       <ShipalMark className="absolute left-1/2 top-1/2 w-[22%] -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_8px_16px_rgb(2_161_220/.35)]" />
       <motion.div className="absolute inset-0" animate={reduce ? {} : { rotate: 360 }} transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}>
@@ -428,13 +428,11 @@ export function Breadcrumbs({ items }) {
 export function PageHero({ title, text, crumbs, video, aside, children }) {
   return (
     <section data-no-reveal className="relative overflow-hidden pt-36 sm:pt-44">
-      <div aria-hidden className="pointer-events-none absolute -left-40 top-10 size-[520px] rounded-full bg-sky/15 blur-[120px] animate-drift" />
-      <div aria-hidden className="pointer-events-none absolute -right-32 top-24 size-[460px] rounded-full bg-brand/10 blur-[120px] animate-drift [animation-delay:-8s]" />
       <div className="wrap relative">
         {/* animated gradient border */}
         <motion.div initial={{ opacity: 0, y: 40, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1, ease }}
           className="hero-card-dark rounded-[39px] p-[3px] shadow-[0_40px_90px_-45px_rgb(60_65_130/.5)]">
-          <div className="relative overflow-hidden rounded-[36px] bg-gradient-to-br from-white via-white to-mist">
+          <div className="relative overflow-hidden rounded-[36px] bg-gradient-to-br from-white via-white to-white">
             <div aria-hidden className="pointer-events-none absolute inset-0 dotgrid opacity-50 [mask-image:linear-gradient(to_right,black,transparent_60%)]" />
             <svg aria-hidden className="pointer-events-none absolute inset-0 h-full w-full" preserveAspectRatio="none" viewBox="0 0 1200 400">
               <path d="M-20 320 C 260 220, 520 380, 760 240" fill="none" stroke="#02A1DC" strokeOpacity=".22" strokeWidth="1.5" strokeDasharray="6 8" className="animate-flow" style={{ animationDuration: '18s' }} />

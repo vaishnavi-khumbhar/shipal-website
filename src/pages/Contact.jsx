@@ -127,7 +127,7 @@ export default function Contact() {
         </div>
       </section>
 
-      <section className="sec bg-soft/60">
+      <section className="sec">
         <div className="wrap grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
           <div>
             <SectionHead kicker={company.upperName} title="We'd love to hear from *you*" text="For freight quotations, please use our Shipment Enquiry Form so we receive all details at once." />

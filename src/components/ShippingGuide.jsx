@@ -130,9 +130,8 @@ export default function ShippingGuide() {
         </div>
 
         {/* RIGHT: live match */}
-        <div className="relative isolate flex flex-col overflow-hidden bg-gradient-to-br from-mist via-soft to-white p-6 sm:p-10 lg:border-l lg:border-line">
+        <div className="relative isolate flex flex-col overflow-hidden bg-gradient-to-br from-white via-white to-white p-6 sm:p-10 lg:border-l lg:border-line">
           <div className="absolute inset-0 -z-10 dotgrid opacity-60" />
-          <div aria-hidden className="absolute -right-24 -top-24 -z-10 size-72 rounded-full bg-sky/20 blur-3xl" />
           <div className="flex items-center gap-2 text-sm font-semibold text-heading">
             <span className="relative flex size-2.5"><span className="absolute inset-0 animate-ping rounded-full bg-sky" /><span className="relative size-2.5 rounded-full bg-sky" /></span>
             {result ? 'Suggested starting point' : 'Live match — updates as you answer'}

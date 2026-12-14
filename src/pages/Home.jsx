@@ -295,7 +295,7 @@ function About() {
             <div className="mt-8 grid gap-4 sm:grid-cols-2">
               {about.promise.map((v, k) => (
                 <Reveal key={v.title} delay={0.1 * k}><Tilt>
-                  <div className="h-full rounded-3xl border border-white bg-gradient-to-br from-white to-mist p-6 shadow-soft">
+                  <div className="h-full rounded-3xl border border-white bg-gradient-to-br from-white to-white p-6 shadow-soft">
                     {k ? <Award className="size-6 text-heading" /> : <Earth className="size-6 text-heading" />}
                     <h3 className="mt-4 text-xl font-bold">{v.title}</h3>
                     <p className="mt-2 text-[16.5px] leading-relaxed text-body">{v.text}</p>
@@ -347,7 +347,7 @@ function Services() {
   const list = [...services, { ...reefer, slug: null }];
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] });
   return (
-    <section className="sec relative overflow-clip bg-soft/60">
+    <section className="sec relative overflow-clip">
       <div className="wrap relative">
         <div className="grid items-center gap-8 lg:grid-cols-[1fr_340px]">
           <div>
@@ -481,7 +481,7 @@ export default function Home() {
       <Pillars />
       <Global />
       <Process />
-      <section className="sec bg-soft/60">
+      <section className="sec">
         <div className="wrap">
           <SectionHead center kicker="Shipping guide" title="Which mode suits your *cargo?*" text="Compare Ocean Freight, Air Freight and Road Transport in under a minute." />
           <Reveal className="mt-12"><ShippingGuide /></Reveal>

@@ -48,8 +48,6 @@ export default function Footer() {
   return (
     <footer ref={ref} className="footer-bg relative overflow-hidden">
       <svg aria-hidden className="absolute inset-x-0 top-0 h-16 w-full text-page" viewBox="0 0 1440 64" preserveAspectRatio="none"><path d="M0 0h1440v20c-240 40-480 44-720 22S240 0 0 34z" fill="currentColor" /></svg>
-      <div aria-hidden className="animate-drift pointer-events-none absolute -left-40 top-1/3 size-[520px] rounded-full bg-brand/20 blur-[120px]" />
-      <div aria-hidden className="animate-drift pointer-events-none absolute -right-40 bottom-10 size-[480px] rounded-full bg-[#7FD0F2]/35 blur-[120px] [animation-delay:-8s]" />
       <div aria-hidden className="pointer-events-none absolute inset-0 dotgrid opacity-60 [mask-image:linear-gradient(to_bottom,transparent,black_30%,black)]" />
       <Routes />
 

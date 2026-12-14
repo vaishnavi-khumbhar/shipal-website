@@ -16,9 +16,9 @@
   --color-brand-deep: #2C3070;
   --color-indigo: #3C4182;
   --color-line: #E7EAF0;
-  --color-soft: #EEF5FB;
+  --color-soft: #F6F8FB;
   --color-mist: #E7F4FC;
-  --color-page: #F4F9FD;
+  --color-page: #FFFFFF;
   --color-heading: #3C4182; /* logo wordmark colour — every blue text */
 
   /* legacy aliases used by shared widgets */
@@ -61,10 +61,10 @@
   .serif { color: inherit; font: inherit; }
   .lead { @apply text-[18px] leading-relaxed text-body sm:text-[20px]; }
   .card { @apply rounded-[28px] border border-line bg-white; }
-  .glass-nav { background: linear-gradient(115deg, rgb(214 238 252 / .92) 0%, rgb(255 255 255 / .94) 35%, rgb(255 255 255 / .94) 60%, rgb(208 232 250 / .92) 100%); background-size: 220% 100%; animation: navshift 14s ease-in-out infinite; box-shadow: 0 1px 0 rgb(255 255 255 / .95) inset, 0 20px 50px -22px rgb(2 161 220 / .55), 0 2px 6px rgb(11 13 18 / .04); }
+  .glass-nav { background: rgb(255 255 255 / .94); box-shadow: 0 1px 0 rgb(255 255 255) inset, 0 18px 40px -24px rgb(11 13 40 / .22), 0 1px 3px rgb(11 13 18 / .05); border: 1px solid #EEF0F4; }
   .nav-line { background: linear-gradient(90deg, transparent, #02A1DC, #3C4182, #02A1DC, transparent); background-size: 200% 100%; animation: navline 4s linear infinite; }
-  .footer-bg { background: radial-gradient(55% 45% at 10% 0%, rgb(2 161 220 / .22), transparent 70%), radial-gradient(45% 40% at 95% 30%, rgb(2 161 220 / .18), transparent 70%), linear-gradient(180deg, #F4F9FD 0%, #E3F2FC 35%, #CFE8F9 100%); }
-  .aurora { background: radial-gradient(40% 50% at 15% 20%, rgb(2 161 220 / .16), transparent 70%), radial-gradient(35% 45% at 85% 10%, rgb(60 65 130 / .10), transparent 70%), radial-gradient(45% 55% at 60% 90%, rgb(2 161 220 / .12), transparent 70%); }
+  .footer-bg { background: #FFFFFF; border-top: 1px solid #EEF0F4; }
+  .aurora { background: none; }
   .field { @apply w-full rounded-2xl border border-line bg-white px-4 py-3.5 text-ink outline-none transition placeholder:text-slate-400 focus:border-brand focus:ring-4 focus:ring-brand/15; }
   .field-error { @apply border-red-400 focus:border-red-500 focus:ring-red-500/15; }
   .label { @apply mb-1.5 block text-sm font-semibold text-ink; }

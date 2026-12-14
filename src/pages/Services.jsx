@@ -57,7 +57,7 @@ export default function Services() {
         {/* Reefer (listed on shipal.in/services) */}
         <div className="wrap mt-10">
           <Reveal>
-            <Tilt max={4} scale={1.01}><div id="reefer" className="grid items-center gap-8 rounded-[36px] border border-white bg-gradient-to-br from-white to-mist p-8 shadow-soft sm:p-12 lg:grid-cols-[auto_1fr_auto]">
+            <Tilt max={4} scale={1.01}><div id="reefer" className="grid items-center gap-8 rounded-[36px] border border-white bg-gradient-to-br from-white to-white p-8 shadow-soft sm:p-12 lg:grid-cols-[auto_1fr_auto]">
               <span className="grid size-20 place-items-center rounded-3xl bg-white text-heading shadow-soft"><Snowflake className="size-10" /></span>
               <div>
                 <h2 className="text-4xl font-extrabold">{reefer.name}</h2>
@@ -69,7 +69,7 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="sec bg-soft/60">
+      <section className="sec">
         <div className="wrap">
           <SectionHead center kicker="Not sure where to start?" title="Find the right shipping *mode*" text="Answer four quick questions for guidance on Ocean Freight, Air Freight or Road Transport." />
           <Reveal className="mt-12"><ShippingGuide /></Reveal>

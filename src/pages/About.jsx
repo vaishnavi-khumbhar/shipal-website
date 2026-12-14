@@ -34,7 +34,7 @@ export default function About() {
       </section>
 
       {/* Who we are */}
-      <section className="sec bg-soft/60">
+      <section className="sec">
         <div className="wrap grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:gap-20">
           <div>
             <Reveal><span className="kicker">Who We Are</span></Reveal>
@@ -57,7 +57,7 @@ export default function About() {
               <motion.li key={t} variants={{ h: { opacity: 0, y: 50 }, v: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] } } }}>
                 <Tilt max={8}>
                   <div className="group relative h-full overflow-hidden rounded-[30px] border border-line bg-white p-8 text-center shadow-soft transition-all duration-500 hover:-translate-y-2 hover:border-brand/30 hover:shadow-[0_40px_80px_-30px_rgb(60_65_130/.45)] sm:p-10">
-                    <span aria-hidden className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-mist/80 to-transparent" />
+                    <span aria-hidden className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-white to-transparent" />
                     <span aria-hidden className="outline-text absolute right-4 top-2 font-display text-[90px] font-bold leading-none">0{k + 1}</span>
                     <span className="relative mx-auto grid size-24 place-items-center">
                       <motion.span aria-hidden className="absolute inset-0 rounded-full border-2 border-dashed border-sky/50" animate={{ rotate: 360 }} transition={{ duration: 16, repeat: Infinity, ease: 'linear' }} />
@@ -94,7 +94,7 @@ export default function About() {
           </motion.div>
           <motion.div initial={{ opacity: 0, y: 50, scale: 0.98 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
             className="hero-card-dark mt-8 rounded-[38px] p-[3px] shadow-[0_40px_90px_-45px_rgb(60_65_130/.5)]">
-            <div className="relative overflow-hidden rounded-[36px] bg-gradient-to-br from-white via-white to-mist px-6 py-12 text-center sm:px-14 sm:py-16">
+            <div className="relative overflow-hidden rounded-[36px] bg-gradient-to-br from-white via-white to-white px-6 py-12 text-center sm:px-14 sm:py-16">
               <div aria-hidden className="pointer-events-none absolute inset-0 dotgrid opacity-50 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
               <Quote aria-hidden className="absolute left-6 top-6 size-24 rotate-180 text-brand/10 sm:left-10 sm:top-8 sm:size-32" />
               <Quote aria-hidden className="absolute bottom-6 right-6 size-24 text-sky/15 sm:bottom-8 sm:right-10 sm:size-32" />
@@ -113,7 +113,7 @@ export default function About() {
       </section>
 
       {/* Why choose */}
-      <section className="sec bg-soft/60">
+      <section className="sec">
         <div className="wrap">
           <SectionHead kicker="Why choose us" title={whyChoose.heading} text={whyChoose.text} />
           <div className="mt-10 grid gap-5 md:grid-cols-3">

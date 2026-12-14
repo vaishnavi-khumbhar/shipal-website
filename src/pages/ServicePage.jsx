@@ -139,7 +139,7 @@ export default function ServicePage() {
       {s.sections.map((sec, i) => {
         const codes = sec.items.length <= 3 && sec.items.every(([t]) => t.includes(' – '));
         return (
-          <section key={sec.title} className={`sec ${i % 2 === 0 ? 'bg-soft/60' : ''}`}>
+          <section key={sec.title} className={`sec`}>
             <div className="wrap">
               <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
                 <SectionHead kicker={`${String(i + 1).padStart(2, '0')} — ${s.name}`} title={sec.title} text={sec.text || undefined} />
