@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { UploadCloud, FileText, Loader2, CheckCircle2, AlertTriangle, Mail, RotateCcw, Send, Rocket, Users, TrendingUp } from 'lucide-react';
+import { UploadCloud, FileText, Loader2, CheckCircle2, AlertTriangle, Mail, RotateCcw, Send, Rocket, Users, TrendingUp, ArrowRight, BadgeCheck, User } from 'lucide-react';
 import { careers, company } from '../data/site';
 import { Seo, PageHero, Reveal, SectionHead, Img, breadcrumbLd, fadeUp, stagger } from '../components/ui';
 
@@ -87,7 +87,7 @@ export default function Careers() {
       <section className="sec !pt-16">
         <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.1fr]">
           <div>
-            <Img k="team" className="aspect-[4/3] rounded-[32px]" sizes="(min-width:1024px) 600px, 100vw" />
+            <ApplyVisual />
             <motion.ul initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger(0.1)} className="mt-6 grid gap-3 sm:grid-cols-3">
               {[[TrendingUp, 'Build your skills'], [Rocket, 'Grow your career'], [Users, 'Join a dedicated team']].map(([I, t]) => (
                 <motion.li key={t} variants={fadeUp} className="rounded-2xl border border-line p-4"><I className="size-5 text-heading" /><p className="mt-2 font-display font-bold text-ink">{t}</p></motion.li>
@@ -100,5 +100,43 @@ export default function Careers() {
       </section>
       <section className="wrap pb-20 text-sm text-muted"><p className="flex items-center gap-2"><Mail className="size-4 text-heading" />You can also email your resume to {company.email}</p></section>
     </>
+  );
+}
+
+/* "Apply now" illustration: a resume card being sent, drawn in code (no photo) */
+function ApplyVisual() {
+  const float = (d = 0, y = 10) => ({ animate: { y: [0, -y, 0] }, transition: { duration: 5, repeat: Infinity, ease: 'easeInOut', delay: d } });
+  return (
+    <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+      className="relative isolate aspect-[4/5] overflow-hidden rounded-[32px] sm:aspect-[4/3] bg-gradient-to-br from-brand via-brand-deep to-sky p-7 text-white shadow-[0_40px_80px_-40px_rgb(60_65_130/.7)] sm:p-10">
+      <div aria-hidden className="absolute inset-0 -z-10 opacity-25 [background-image:radial-gradient(rgb(255_255_255/.6)_1px,transparent_1px)] [background-size:22px_22px]" />
+      <motion.div aria-hidden className="absolute -right-24 -top-24 -z-10 size-72 rounded-full border border-white/20" animate={{ rotate: 360 }} transition={{ duration: 40, repeat: Infinity, ease: 'linear' }} />
+      <motion.div aria-hidden className="absolute -bottom-32 -left-20 -z-10 size-80 rounded-full border border-dashed border-white/25" animate={{ rotate: -360 }} transition={{ duration: 50, repeat: Infinity, ease: 'linear' }} />
+
+      <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[.16em] ring-1 ring-white/30 backdrop-blur">
+        <span className="relative flex size-2"><span className="absolute inset-0 animate-ping rounded-full bg-[#7CFFB2]" /><span className="relative size-2 rounded-full bg-[#7CFFB2]" /></span>We&apos;re hiring
+      </span>
+      <p className="mt-4 font-display text-[40px] font-bold leading-[1.02] sm:text-[56px]">Apply now</p>
+      <p className="mt-2 max-w-[18rem] text-[15px] text-white/85 sm:text-base">Share your resume — our team reviews every application.</p>
+
+      {/* resume card */}
+      <motion.div {...float(0, 12)} className="absolute bottom-6 right-6 w-[46%] max-w-[230px] rounded-2xl bg-white p-4 text-ink shadow-[0_30px_60px_-20px_rgb(10_12_40/.55)] sm:bottom-9 sm:right-9">
+        <div className="flex items-center gap-2.5">
+          <span className="grid size-9 place-items-center rounded-full bg-gradient-to-br from-brand to-sky text-white"><User className="size-4" /></span>
+          <div className="flex-1 space-y-1.5"><span className="block h-2 w-3/4 rounded-full bg-heading/80" /><span className="block h-1.5 w-1/2 rounded-full bg-line" /></div>
+        </div>
+        <div className="mt-3.5 space-y-1.5">{[100, 90, 95, 70].map((w, i) => <span key={i} className="block h-1.5 rounded-full bg-line" style={{ width: `${w}%` }} />)}</div>
+        <div className="mt-3.5 flex items-center justify-between">
+          <span className="inline-flex items-center gap-1 rounded-full bg-mist px-2 py-0.5 text-[10px] font-bold text-heading"><FileText className="size-3" />resume.pdf</span>
+          <BadgeCheck className="size-5 text-sky" />
+        </div>
+      </motion.div>
+
+      {/* arrow towards the form */}
+      <motion.span aria-hidden className="absolute bottom-8 left-8 hidden size-12 place-items-center rounded-full bg-white text-heading shadow-lift sm:grid lg:bottom-10 lg:left-10"
+        animate={{ x: [0, 8, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}>
+        <ArrowRight className="size-5" />
+      </motion.span>
+    </motion.div>
   );
 }
