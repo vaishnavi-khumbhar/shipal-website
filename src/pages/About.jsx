@@ -1,6 +1,7 @@
 import { useRef } from 'react';
+import teamImg from '../assets/shipal-team.jpeg';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Globe2, Cpu, Leaf, Earth, Award, Quote, Building2, Check, Eye, MapPin, Phone } from 'lucide-react';
+import { Globe2, Cpu, Leaf, Earth, Award, Quote, Building2, Check, Eye, MapPin, Phone, Users } from 'lucide-react';
 import { about, company, offices, whyChoose } from '../data/site';
 import { Img, Video, Reveal, MaskText, TextFill, SectionHead, Icon, Seo, Tilt, PageHero, CtaBand, breadcrumbLd, fadeUp, stagger } from '../components/ui';
 
@@ -71,6 +72,27 @@ export default function About() {
               </motion.li>
             ))}
           </motion.ul>
+        </div>
+      </section>
+
+      {/* Our team */}
+      <section className="sec">
+        <div className="wrap">
+          <SectionHead center kicker="Our Team" title="The people behind *Shipal*" text="A dedicated team that keeps your cargo moving — from the first enquiry to final delivery." />
+          <motion.figure initial={{ opacity: 0, y: 60, scale: 0.97 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, amount: 0.25 }} transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+            className="hero-card-dark relative mx-auto mt-10 max-w-6xl rounded-[34px] p-[3px] shadow-[0_50px_100px_-50px_rgb(60_65_130/.6)]">
+            <div className="group relative overflow-hidden rounded-[31px] bg-white">
+              <motion.img src={teamImg}
+                alt="The Shipal Line India team together at the office" loading="lazy" decoding="async"
+                initial={{ scale: 1.12 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
+                className="aspect-[4/3] w-full object-cover transition-transform duration-[1.2s] group-hover:scale-[1.03] sm:aspect-[16/10]" />
+              <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-brand/55 to-transparent" />
+              <figcaption className="absolute bottom-4 left-4 hidden items-center sm:flex gap-3 rounded-2xl bg-white/95 py-2.5 pl-2.5 pr-5 shadow-lift backdrop-blur sm:bottom-7 sm:left-7">
+                <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-brand to-sky text-white"><Users className="size-5" /></span>
+                <span className="leading-tight"><span className="block text-[11px] font-semibold uppercase tracking-[.14em] text-muted">Shipal Line India</span><span className="block font-display text-lg font-bold text-heading">One team, one promise</span></span>
+              </figcaption>
+            </div>
+          </motion.figure>
         </div>
       </section>
 
